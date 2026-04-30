@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เรียงคำเรียงใจ 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating decorations -->
+  <span class="deco">🌸</span>
+  <span class="deco">💜</span>
+  <span class="deco">✨</span>
+  <span class="deco">🌷</span>
+  <span class="deco">🦋</span>
+  <span class="deco">💫</span>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  SCREEN 1 — CATEGORY SELECTION        -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="screen-select" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+
+    <div class="title-wrap">
+      <div class="title">🌸 เรียงคำ เรียงใจ 🌸</div>
+      <div class="subtitle">เรียงตัวอักษรเป็นคำให้ถูกต้อง ✨</div>
+    </div>
+
+    <div class="card">
+      <p class="category-label">✦ เลือกหมวดคำ ✦</p>
+
+      <div class="category-grid">
+
+        <div class="cat-card" data-key="genz" onclick="selectCategory('genz')">
+          <div class="cat-icon">🔥</div>
+          <div class="cat-name">คำศัพท์<br>เจนซี</div>
+          <div class="cat-count">10 คำ</div>
+        </div>
+
+        <div class="cat-card" data-key="fruits" onclick="selectCategory('fruits')">
+          <div class="cat-icon">🍓</div>
+          <div class="cat-name">ผลไม้</div>
+          <div class="cat-count">10 คำ</div>
+        </div>
+
+        <div class="cat-card" data-key="jobs" onclick="selectCategory('jobs')">
+          <div class="cat-icon">👩‍💼</div>
+          <div class="cat-name">อาชีพ</div>
+          <div class="cat-count">10 คำ</div>
+        </div>
+
+        <div class="cat-card" data-key="drinks" onclick="selectCategory('drinks')">
+          <div class="cat-icon">🥤</div>
+          <div class="cat-name">Food&Drinks</div>
+          <div class="cat-count">10 คำ</div>
+        </div>
+
+        <div class="cat-card" data-key="animals" onclick="selectCategory('animals')">
+          <div class="cat-icon">🐾</div>
+          <div class="cat-name">Animals</div>
+          <div class="cat-count">10 คำ</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button id="btn-start" class="btn btn-start" onclick="startGame()" disabled>
+        🎮 เริ่มเลย!
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  SCREEN 2 — GAME                      -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="screen-game" style="display:none; flex-direction:column; align-items:center; width:100%;">
+
+    <div class="title-wrap">
+      <div class="title">🌸 เรียงคำ เรียงใจ 🌸</div>
+      <div class="subtitle">เรียงตัวอักษรให้ถูกต้อง ✨</div>
+    </div>
+
+    <div class="card">
+
+      <!-- Score bar -->
+      <div class="score-bar">
+        <div class="score-pill">⭐ <span id="score">0</span> คะแนน</div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress" style="width:0%"></div>
+        </div>
+        <div class="score-pill">ข้อ <span id="qnum">1</span>/<span id="qtotal">10</span></div>
+      </div>
+
+      <!-- Category badge -->
+      <span id="cat-badge" class="cat-badge"></span>
+
+      <div class="divider"></div>
+
+      <p class="word-label">✦ คำที่ต้องเรียง ✦</p>
+
+      <div class="word-display" id="word-display"></div>
+
+      <div class="divider"></div>
+
+      <!-- Action buttons -->
+      <!-- กลุ่มแรก: ก่อนกดอะไร -->
+      <div class="buttons" id="btn-reveal-group">
+        <button class="btn btn-answer" onclick="showAnswer()">👀 ดูเฉลย</button>
+        <button class="btn btn-pass"   onclick="passWord()">⏭ ผ่าน</button>
+      </div>
+
+      <!-- กลุ่มสอง: หลังกดดูเฉลยหรือผ่าน -->
+      <div class="buttons" id="btn-next-group" style="display:none;">
+        <button class="btn btn-next" onclick="nextWord()">➡️ ข้อต่อไป</button>
+      </div>
+
+      <!-- Pass counter -->
+      <div id="passed-count" class="pass-counter"></div>
+
+      <!-- Answer reveal -->
+      <div class="answer-section">
+        <div class="answer-box" id="answer-box">
+          <div class="answer-label">✦ เฉลย ✦</div>
+          <div class="answer-text" id="answer-text"></div>
+        </div>
+      </div>
+
+      <!-- Progress dots -->
+      <div class="dots" id="dots"></div>
+
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  SCREEN 3 — RESULT                    -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="screen-result" style="display:none; flex-direction:column; align-items:center; width:100%;">
+
+    <div class="title-wrap">
+      <div class="title">🌸 ผลคะแนน 🌸</div>
+    </div>
+
+    <div class="card" style="gap:14px; padding-top:40px; padding-bottom:40px;">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <div class="result-score" id="result-score-num">0/10</div>
+      <div class="result-label" id="result-label">ดีมากๆ!</div>
+      <div class="result-detail" id="result-pass-detail"></div>
+      <button class="btn btn-restart" onclick="restartGame()">🔄 เล่นอีกรอบ</button>
+    </div>
+
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
